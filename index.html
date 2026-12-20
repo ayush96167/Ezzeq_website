@@ -318,6 +318,7 @@
             <li><span class="rows__name">DSP engine</span><span class="rows__value">Android DSP (API 28+)</span></li>
             <li><span class="rows__name">Fallback mode</span><span class="rows__value">Equalizer (API 24–27)</span></li>
             <li><span class="rows__name">Signing</span><span class="rows__value">Debug key (sideload)</span></li>
+            <li><span class="rows__name">Visitors</span><span class="rows__value tnum" id="ez-visit-count" aria-live="polite">—</span></li>
           </ul>
           <div class="ez-sha-row">
             <button type="button" class="ez-copy-btn" id="ez-copy-sha">
@@ -398,5 +399,25 @@
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/ezzeq-app.js"></script>
 <script type="module" src="assets/scroll-reveal.js"></script>
+<script>
+(() => {
+  const el = document.getElementById('ez-visit-count');
+  if (!el) return;
+  const BASE = 'https://countapi.mileshilliard.com/api/v1';
+  const KEY = 'ezzeq-website-ayush96167-visits';
+  const FLAG = 'ezzeq-visited-v1';
+  let seen = false;
+  try { seen = localStorage.getItem(FLAG) === '1'; } catch {}
+  const endpoint = seen ? `${BASE}/get/${KEY}` : `${BASE}/hit/${KEY}`;
+  fetch(endpoint, { mode: 'cors' })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((data) => {
+      if (!data || typeof data.value !== 'number') return;
+      el.textContent = new Intl.NumberFormat().format(data.value);
+      if (!seen) { try { localStorage.setItem(FLAG, '1'); } catch {} }
+    })
+    .catch(() => {});
+})();
+</script>
 </body>
 </html>
