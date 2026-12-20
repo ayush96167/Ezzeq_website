@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="round" data-ground="sky" data-buttons="pill" data-motion data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Terms: Ezzeq Android equalizer</title>
+<meta name="description" content="Usage terms for the Ezzeq v1.0 Android APK and website demo.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0b1320">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ezzeq.css">
+<script>try{var t=localStorage.getItem('ezzeq-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#e3eaf2':'#0b1320');}}catch(e){}</script>
+</head>
+<body class="ez-subpage">
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="index.html">
+      <svg class="ez-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.5 12.4c1.6 0 2-4 3.4-4s1.7 7.2 3.3 7.2 1.8-5.8 3.2-5.8c.8 0 1.2 2.6 2.1 2.6" fill="none" stroke="var(--accent)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span translate="no">Ezzeq</span>
+    </a>
+    <div class="nav__actions">
+      <a class="btn btn--secondary" href="index.html">Back to home</a>
+    </div>
+  </div>
+</header>
+<main id="top" class="ez-doc">
+  <div class="wrap measure">
+    <article class="ez-doc-card">
+      <h1>Terms</h1>
+      <p>Ezzeq v1.0 is provided as-is for personal headphone equalization on Android&nbsp;7.0 or newer (arm64-v8a).</p>
+      <h2>Audio safety</h2>
+      <p>Keep the Auto-Preamp and Brickwall Limiter enabled when boosting low or treble bands. High playback gain can damage hearing or transducers.</p>
+      <h2>Third-party data</h2>
+      <p>Headphone frequency-response correction curves are derived from the open AutoEq measurement catalog. Product names and headphone models remain trademarks of their respective manufacturers.</p>
+      <h2>APK signing</h2>
+      <p>This v1.0 release APK is currently signed with a debug keystore for direct sideloading. Verify the SHA-256 checksum listed on the main page before installing.</p>
+    </article>
+  </div>
+</main>
+<script type="module">
+  import { mountLightField } from './assets/ezzeq-lightfield.js';
+  import { mountFluidCursor } from './assets/ezzeq-fluid-cursor.js';
+  const getTheme = () => document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  const lf = mountLightField({ getTheme });
+  mountFluidCursor({
+    getTheme,
+    onPointerUpdate: (nx, ny, vx, vy) => lf?.setPointer(nx, ny, vx, vy),
+    onRipple: (nx, ny) => lf?.emitRipple(nx, ny)
+  });
+</script>
+</body>
+</html>

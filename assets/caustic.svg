@@ -1,0 +1,19 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 740" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="water" x1="0" y1=".4" x2="1" y2=".9">
+   <stop stop-color="#fff" stop-opacity="0"/>
+   <stop offset=".36" stop-color="#efffff" stop-opacity=".9"/>
+   <stop offset=".51" stop-color="#78cafa" stop-opacity=".52"/>
+   <stop offset=".78" stop-color="#fff"/>
+   <stop offset="1" stop-color="#b1edff" stop-opacity="0"/>
+  </linearGradient>
+  <filter id="light" x="-25%" y="-50%" width="150%" height="200%"><feGaussianBlur stdDeviation="13"/></filter>
+  <path id="wave" d="M-140 623C240 880 416 225 890 357S1332 370 1565 110"/>
+ </defs>
+ <g fill="none" stroke="url(#water)">
+  <use href="#wave" filter="url(#light)" stroke-width="37"/>
+  <use href="#wave" stroke-width="2"/>
+  <path d="M-180 535C266 947 413 216 886 366S1434 225 1560 160" stroke-width="10" filter="url(#light)"/>
+  <path d="M-140 646C181 806 444 215 890 349S1305 396 1565 142" stroke-width="2"/>
+ </g>
+</svg>

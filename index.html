@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="round" data-ground="sky" data-buttons="pill" data-motion data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ezzeq: Rootless equalizer and AutoEq studio for Android</title>
+<meta name="description" content="Try Ezzeq Stage, hear how width and tone change a mix, and tune your headphones with AutoEq and a 127-band Android equalizer. No root needed.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ezzeq: Rootless equalizer and AutoEq studio for Android">
+<meta property="og:description" content="6,029 AutoEq profiles, a 127-band freehand curve editor, and a spatial concert stage in a 4.6 MB Android APK.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f0f2f8">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<link rel="stylesheet" href="assets/ezzeq.css">
+
+<link rel="stylesheet" href="assets/stage.css">
+<link rel="stylesheet" href="assets/concert.css">
+<script>try{if(localStorage.getItem('ezzeq-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+</head>
+<body>
+<span class="sr-only" aria-live="polite" id="ez-live"></span>
+<header class="mast">
+<a class="wordmark" href="#top" aria-label="Ezzeq home"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 17v7m8-14v21m8-27v32m8-25v18m8-13v8"/></svg>ezzeq</a>
+<nav aria-label="Main"><a href="#stage">Stage</a><a href="#console">Equalizer</a><a href="#profiles">AutoEq</a><a href="#install">FAQ</a></nav>
+<div class="tools"><button id="theme-toggle" aria-label="Light theme" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M20 14A9 9 0 0 1 10 4a8.5 8.5 0 1 0 10 10Z"/></svg></button>
+<a class="download" href="downloads/ezzeq-v1.0.apk" download>Download APK <svg viewBox="0 0 20 20"><path d="M10 2v12m-5-5 5 5 5-5M3 17h14"/></svg></a>
+<button id="menu" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M2 9h20M2 15h20"/></svg></button></div>
+</header>
+<button id="stop-demo" hidden>Ⅱ &nbsp; Pause Stage</button>
+<nav id="pages" aria-label="Section navigation" hidden>
+  <button id="back-page" aria-label="Previous section">↑</button>
+  <span id="place"></span>
+  <button id="next-page" aria-label="Next section">↓</button>
+</nav>
+<main id="top">
+<section id="landing" aria-labelledby="hero-h">
+<div class="intro">
+<div class="platform"><svg viewBox="0 0 24 16"><path d="M1 15a11 11 0 0 1 22 0Z" fill="currentColor"/><path d="M4 1l4 6m12-6-4 6" stroke="currentColor" stroke-width="1.6"/><circle cx="7" cy="10" r="1.1" fill="var(--paper)"/><circle cx="17" cy="10" r="1.1" fill="var(--paper)"/></svg>Equalizer for Android</div>
+<h1 id="hero-h">Shape your<br>sound<span>.</span></h1>
+<p>Bring vocals closer, widen the stage, and tune your headphones with Ezzeq’s 127-band equalizer. No root needed.</p>
+<div class="listen">
+<button id="play" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M5 2l13 8-13 8Z"/></svg><span>Play Stage</span></button>
+<button id="mix"><svg viewBox="0 0 24 24"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg>Tune Stage</button>
+</div>
+</div>
+<div class="art">
+<canvas id="sculpture" aria-label="A rotating sound wave. Drag horizontally to turn it."></canvas>
+<button class="pin" data-part="drums">Drums</button>
+<button class="pin" data-part="male_vocal">Vocals</button>
+<button class="pin" data-part="bass_guitar">Bass</button>
+</div>
+<div class="stagefoot">
+<a href="#stage"><span>↓</span>Scroll to explore</a>
+<div class="presets"><button aria-label="Previous preset" id="prev">←</button><div><small>Stage preset</small><b id="preset" aria-live="polite">Vocal Spotlight</b></div><button aria-label="Next preset" id="next">→</button></div>
+<button id="motion" aria-label="Pause animation">Ⅱ</button>
+</div>
+</section>
+<section id="stage" aria-labelledby="mix-title">
+  <header class="concert-head">
+    <div>
+      <h2 id="mix-title">Concert Stage</h2>
+      <p>Tap an instrument to tune its frequencies. Drag the stage to look around.</p>
+    </div>
+    <div class="stage-actions">
+      <button id="preview">Play demo</button>
+      <div class="goals" role="group" aria-label="Listening presets">
+        <button data-stage-goal="neutral" aria-pressed="false">Neutral</button>
+        <button data-stage-goal="bassy" aria-pressed="false">More Bass</button>
+        <button data-stage-goal="vocal" aria-pressed="true">Vocal Spotlight</button>
+      </div>
+    </div>
+  </header>
+  <div id="venue">
+    <canvas id="theatre" aria-hidden="true"></canvas>
+    <div id="players" role="group" aria-label="Instruments"></div>
+    <div id="tether" hidden></div>
+    <div id="mixer" role="dialog" aria-labelledby="ez-inst-name" hidden>
+      <div class="mix-heading">
+        <strong id="ez-inst-name"></strong>
+        <button id="bypass" aria-pressed="true" aria-label="Enable instrument EQ" title="Bypass instrument EQ">⏻</button>
+        <button id="reset-part" aria-label="Reset instrument" title="Reset instrument">↺</button>
+        <button id="dismiss" aria-label="Close instrument controls">×</button>
+      </div>
+      <div id="ez-inst-range"></div>
+      <div class="parameter" role="group" aria-label="Adjustment">
+        <button data-param="gain" aria-pressed="true">Gain</button>
+        <button data-param="q" aria-pressed="false" title="Filter bandwidth">Q</button>
+        <button data-param="trim" aria-pressed="false">Trim</button>
+        <output id="ez-inst-val" for="ez-inst-gain"></output>
+      </div>
+      <input id="ez-inst-gain" type="range" aria-label="Gain" min="-6" max="6" step="0.1" value="0">
+    </div>
+  </div>
+  <div class="desk">
+    <label>Soundstage <output for="ez-stage-spread"></output>
+      <input id="ez-stage-spread" type="range" min="0" max="1" step="0.01" value="0.42">
+    </label>
+    <label>Reverb <output for="ez-stage-reverb"></output>
+      <input id="ez-stage-reverb" type="range" min="0" max="1" step="0.01" value="0.22">
+    </label>
+    <label>Tone <output for="ez-stage-tilt"></output>
+      <input id="ez-stage-tilt" type="range" min="-1" max="1" step="0.01" value="0.25">
+    </label>
+    <button id="home-view" title="Center stage" aria-label="Center stage">◎</button>
+    <button id="pause-show" aria-label="Pause animation">Ⅱ</button>
+  </div>
+  <div class="ncs-deck" role="region" aria-label="NCS playlist">
+    <button type="button" id="ncs-prev" aria-label="Previous track">‹</button>
+    <div class="ncs-now">
+      <div class="ncs-meta">
+        <strong id="ncs-title">Mortals</strong>
+        <span id="ncs-artist">Warriyo (feat. Laura Brehm)</span>
+        <span id="ncs-status" class="ncs-badge">Live EQ</span>
+      </div>
+      <div class="ncs-progress">
+        <input id="ncs-seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Track position">
+        <span id="ncs-time">0:00 / 0:00</span>
+      </div>
+    </div>
+    <button type="button" id="ncs-next" aria-label="Next track">›</button>
+    <div id="ncs-chips" class="ncs-chips" role="group" aria-label="Choose NCS track"></div>
+    <a id="ncs-link" class="ncs-credit" href="https://ncs.io/mortals" target="_blank" rel="noopener noreferrer">NCS ↗</a>
+  </div>
+  <p class="stage-note">Music provided by NoCopyrightSounds (NCS). All stage EQ, width, reverb and tone process live.</p>
+</section>
+  <!-- Screen 2: Live Interactive App Console (exact biquad math + GlassTabs droplet lens + 127-band draw) -->
+  <section class="section" id="console" aria-labelledby="console-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="console-h">Sculpt the sound.</h2><p>Drag a point or draw a 127-band curve. Your headphone correction stays separate.</p>
+        <div class="examples" role="group" aria-label="Example EQ curves">
+          <button data-curve="warm"><svg viewBox="0 0 52 20"><path d="M1 3Q14 3 21 11T51 16"/></svg>Warm</button>
+          <button data-curve="bright"><svg viewBox="0 0 52 20"><path d="M1 16Q21 16 29 9T51 4"/></svg>Bright</button>
+          <button data-curve="flat"><svg viewBox="0 0 52 20"><path d="M1 10H51"/></svg>Flat</button>
+        </div>
+      </div>
+      <div class="ez-console">
+        <div class="ez-console__top">
+          <div class="ez-console__left">
+            <div class="ez-gtab" role="tablist" aria-label="EQ mode" data-gtabs="eq-mode">
+              <span class="ez-gtab__drop" aria-hidden="true"></span>
+              <button type="button" role="tab" aria-selected="true" data-value="parametric">Parametric</button>
+              <button type="button" role="tab" aria-selected="false" data-value="graphic127">127-band</button>
+            </div>
+            <span class="ez-preamp tnum" id="ez-preamp-readout">Preamp -3.2 dB</span>
+            <div class="ez-console__legend" aria-hidden="true">
+              <span class="ez-lg-eq">Your EQ</span>
+              <span class="ez-lg-ref">AutoEQ</span>
+            </div>
+          </div>
+          <div class="ez-console__right">
+            <button type="button" class="ez-chip" id="ez-autoeq-chip" title="Click to cycle headphone AutoEq curve">AutoEQ: Sennheiser HD 600</button>
+            <button type="button" class="ez-power" id="ez-power-btn" aria-pressed="true"><i class="ez-power-dot" aria-hidden="true"></i><span>EQ on</span></button>
+          </div>
+        </div>
+        <div class="ez-plot-wrap">
+          <canvas id="ez-eq-canvas" aria-label="Interactive frequency response equalizer plot. Drag parametric nodes or draw 127 bands directly."></canvas>
+          <div class="ez-tooltip" id="ez-eq-tooltip" aria-hidden="true" hidden></div>
+        </div>
+        <div class="ez-console__bottom">
+          <div class="ez-param-bar" id="ez-param-controls">
+            <div class="ez-band-strip" id="ez-band-strip" role="group" aria-label="Parametric bands"></div>
+            <div class="ez-filter-types" role="group" aria-label="Filter shape">
+              <button type="button" class="ez-ftype" data-filter-type="PK" aria-pressed="true">
+                <svg viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 11h4c2 0 3-8 5-8s3 8 5 8h4"/></svg>PK
+              </button>
+              <button type="button" class="ez-ftype" data-filter-type="LSC" aria-pressed="false">
+                <svg viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 4h6c2 0 3 7 6 7h6"/></svg>LSC
+              </button>
+              <button type="button" class="ez-ftype" data-filter-type="HSC" aria-pressed="false">
+                <svg viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 11h6c3 0 4-7 6-7h6"/></svg>HSC
+              </button>
+            </div>
+            <label class="ez-slider-ctrl">
+              <span class="ez-slider-ctrl__top"><span>Frequency <strong id="ez-band-freq">3.4 kHz</strong></span><strong id="ez-band-gain">+2.8 dB</strong></span>
+              <input id="ez-gain-slider" type="range" min="-14" max="14" step="0.1" value="2.8" aria-label="Selected band gain in decibels">
+            </label>
+            <label class="ez-slider-ctrl">
+              <span class="ez-slider-ctrl__top"><span>Q factor</span><strong id="ez-band-q">1.41</strong></span>
+              <input id="ez-q-slider" type="range" min="0.4" max="6" step="0.01" value="1.41" aria-label="Selected band Q factor">
+            </label>
+          </div>
+          <div class="ez-127-bar" id="ez-127-controls" hidden>
+            <p class="ez-127-hint">Drag across the graph to shape all 127 DynamicsProcessing bands.</p>
+            <div class="ez-127-actions">
+              <button type="button" class="ez-mini-btn" id="ez-smooth-btn">Smooth curve</button>
+              <button type="button" class="ez-mini-btn" id="ez-copypeq-btn">Copy parametric</button>
+              <button type="button" class="ez-mini-btn" id="ez-flatten-btn">Flatten bands</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="section" aria-labelledby="features-h">
+    <div class="wrap">
+      <div class="tour">
+        <h2 id="features-h">Inside Ezzeq.</h2>
+        <button data-screen="parametric" aria-pressed="true">Parametric EQ<span>Dial in a frequency, set its gain, and choose how wide the change should be.</span></button>
+        <button data-screen="127band" aria-pressed="false">127-band EQ<span>Draw a curve with your finger. Smooth it, copy it, or start again.</span></button>
+        <button data-screen="autoeq" aria-pressed="false">AutoEq<span>Find your headphones and apply a measured correction before adding your own EQ.</span></button>
+      </div>
+      <div class="screens">
+        <img src="assets/ezzeq-parametric.png" alt="Parametric EQ in Ezzeq" loading="lazy">
+        <img src="assets/ezzeq-127band.png" alt="Freehand 127-band EQ in Ezzeq" loading="lazy">
+        <img src="assets/ezzeq-autoeq.png" alt="AutoEq catalog in Ezzeq" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="profiles" aria-labelledby="profiles-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="profiles-h">Match your headphones.</h2><p>Choose from ten sample models to compare their curves. The Android app includes 5,057 searchable entries.</p>
+      </div>
+      <div class="grid grid--top">
+        <div class="span-6">
+          <label class="search-model"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="model-search" placeholder="Search demo headphones" aria-label="Search demo headphones"></label>
+          <div class="ez-cat-row" role="group" aria-label="Filter headphone type">
+            <button type="button" class="ez-goal-btn" data-cat-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="ez-goal-btn" data-cat-filter="over-ear" aria-pressed="false">Over-Ear</button>
+            <button type="button" class="ez-goal-btn" data-cat-filter="iem" aria-pressed="false">IEM</button>
+            <button type="button" class="ez-goal-btn" data-cat-filter="tws" aria-pressed="false">TWS</button>
+          </div>
+          <div class="ez-prof-list" id="ez-profile-list" aria-label="Sample headphones"></div>
+        </div>
+        <div class="span-6 start-7">
+          <div class="ez-detail-card">
+            <div class="ez-detail-top">
+              <div>
+                <h3 id="ez-detail-name">Sennheiser HD 600</h3>
+                <p class="ez-detail-meta" id="ez-detail-meta">Auriculares Argentina · Bright Neutral · 127 bands</p>
+              </div>
+              <div class="ez-gtab ez-gtab--compact" role="tablist" aria-label="Plot mode" data-gtabs="detail-mode">
+                <span class="ez-gtab__drop" aria-hidden="true"></span>
+                <button type="button" role="tab" aria-selected="false" data-value="native">Native</button>
+                <button type="button" role="tab" aria-selected="true" data-value="correction">Correction</button>
+              </div>
+            </div>
+            <canvas class="ez-detail-canvas" id="ez-detail-canvas" aria-label="Selected headphone 127-band frequency response curve with amber comparison overlay"></canvas>
+            <div class="ez-regions" id="ez-detail-regions"></div>
+            <div class="ez-detail-foot">
+              <span class="ez-compare-note" id="ez-compare-name">Comparing: Sony WH-1000XM5</span>
+              <button type="button" class="ez-mini-btn" id="ez-send-eq-btn">Load in console</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section" id="pipeline" aria-labelledby="pipeline-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="pipeline-h">From player to headphones.</h2>
+      </div>
+      <div class="signal-path">
+        <canvas id="signal-waves" aria-hidden="true"></canvas>
+        <div class="signal-steps" role="group" aria-label="Explore audio processing">
+          <button aria-pressed="true" data-copy="Music from a compatible Android player enters the audio session. Ezzeq works without root access."><img src="assets/icons/ez-music.svg" alt="">Player</button>
+          <button aria-pressed="false" data-copy="The Android audio engine applies your headphone correction and personal EQ as separate layers."><img src="assets/icons/ez-dsp.svg" alt="">EQ</button>
+          <button aria-pressed="false" data-copy="Auto-preamp reduces the overall level to leave room for the frequencies you boost."><img src="assets/icons/ez-preamp.svg" alt="">Preamp</button>
+          <button aria-pressed="false" data-copy="The limiter catches peaks that could otherwise clip after EQ."><img src="assets/icons/ez-limiter.svg" alt="">Limiter</button>
+          <button aria-pressed="false" data-copy="The processed mix goes to your connected headphones over Bluetooth, USB or a wired connection."><img src="assets/icons/ez-phones.svg" alt="">Output</button>
+        </div>
+        <p id="signal-copy" aria-live="polite"></p>
+      </div>
+      <div class="ez-stats" data-moment="counter-rolls">
+        <div class="ez-stat-item">
+          <p class="t-stat">6,029</p>
+          <p>Bundled ParametricEQ files</p>
+        </div>
+        <div class="ez-stat-item">
+          <p class="t-stat">3,938</p>
+          <p>Enriched offline GraphicEQ profiles</p>
+        </div>
+        <div class="ez-stat-item">
+          <p class="t-stat">5,057</p>
+          <p>Searchable AutoEq index entries</p>
+        </div>
+        <div class="ez-stat-item">
+          <p class="t-stat">127</p>
+          <p>Freehand True EQ correction bands</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section" id="install" aria-labelledby="install-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="install-h">Install Ezzeq.</h2>
+        <a class="get-app" href="downloads/ezzeq-v1.0.apk" download>Download APK <span>↓</span></a>
+      </div>
+      <div class="grid grid--top">
+        <div class="span-6">
+          <div class="ez-apk-card">
+            <div class="ez-apk-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#eaf2fc" stroke-width="2"/><path d="M6.5 12.4c1.6 0 2-4 3.4-4s1.7 7.2 3.3 7.2 1.8-5.8 3.2-5.8c.8 0 1.2 2.6 2.1 2.6" fill="none" stroke="#5eb4ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div>
+              <strong>ezzeq-v1.0.apk</strong>
+              <small>4.6&nbsp;MB · arm64-v8a · Android&nbsp;7.0+ (API&nbsp;24–34)</small>
+            </div>
+          </div>
+          <ul class="rows">
+            <li><span class="rows__name">Release version</span><span class="rows__value tnum">1.0</span></li>
+            <li><span class="rows__name">Package size</span><span class="rows__value tnum">4.6&nbsp;MB</span></li>
+            <li><span class="rows__name">DSP engine</span><span class="rows__value">Android DSP (API 28+)</span></li>
+            <li><span class="rows__name">Fallback mode</span><span class="rows__value">Equalizer (API 24–27)</span></li>
+            <li><span class="rows__name">Signing</span><span class="rows__value">Debug key (sideload)</span></li>
+          </ul>
+          <div class="ez-sha-row">
+            <button type="button" class="ez-copy-btn" id="ez-copy-sha">
+              <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M4 13V4a1 1 0 0 1 1-1h9"/></svg>
+              <span data-sha-label>Copy SHA-256</span>
+            </button>
+            <span class="ez-sha-hash" title="B41C029D0381A4FFA5167DA779EC961A4D49286E04BFB4D6E766FACE0D2948D7">B41C029D0381A4FF…ACE0D2948D7</span>
+          </div>
+        </div>
+        <div class="span-6 start-7 ez-faq">
+          <details class="ez-faq__item" open><summary>Does Ezzeq require root?</summary><p>No. Ezzeq attaches to Android DynamicsProcessing on Android 9 and newer, with Equalizer fallback on Android 7 and 8.</p></details>
+          <details class="ez-faq__item"><summary>Which players work with it?</summary><p>Any app routing through Android audio mix, including Spotify, YouTube Music, and Apple Music.</p></details>
+          <details class="ez-faq__item"><summary>How do I install the APK?</summary><p>Download the 4.6 MB file, allow browser installs in Android settings, and tap the file to install.</p></details>
+          <details class="ez-faq__item"><summary>Why is there a sideload warning?</summary><p>Version 1.0 ships signed with a debug key outside Google Play. Android asks you to confirm before installing.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Screen 8: Close & Dark Footer -->
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div>
+          <h2 id="close-h">Download Ezzeq for Android</h2>
+          <p class="t-lead">Version&nbsp;1.0, 4.6&nbsp;MB APK. Android&nbsp;7.0 or newer, arm64-v8a.</p>
+        </div>
+        <a class="btn btn--primary" href="downloads/ezzeq-v1.0.apk" download="ezzeq-v1.0.apk">Download Ezzeq APK<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top">
+            <svg class="ez-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.5 12.4c1.6 0 2-4 3.4-4s1.7 7.2 3.3 7.2 1.8-5.8 3.2-5.8c.8 0 1.2 2.6 2.1 2.6" fill="none" stroke="var(--accent)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Ezzeq</span>
+          </a>
+          <p class="footer__lede">Rootless equalizer and AutoEq studio for Android headphones.</p>
+        </div>
+        <div class="span-2 start-7 footer__col">
+          <h3>Console</h3>
+          <ul>
+            <li><a href="#console" id="jump-param">Parametric EQ</a></li>
+            <li><a href="#console" id="jump-127">127-band curve</a></li>
+            <li><a href="#stage">Spatial stage</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Catalog</h3>
+          <ul>
+            <li><a href="#profiles">AutoEq profiles</a></li>
+            <li><a href="#features">Console modes</a></li>
+            <li><a href="#pipeline">Signal pipeline</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Install</h3>
+          <ul>
+            <li><a href="#install">Android specs</a></li>
+            <li><a href="#install">FAQ</a></li>
+            <li><a href="downloads/ezzeq-v1.0.apk" download="ezzeq-v1.0.apk">Version 1.0 APK</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <span><span>&copy; 2026 Ezzeq</span><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></span>
+        <div class="socials"></div>
+        <span class="credits">Headphone curves via the AutoEq measurement project. Product names are trademarks of their owners.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/ezzeq-app.js"></script>
+<script type="module" src="assets/scroll-reveal.js"></script>
+</body>
+</html>

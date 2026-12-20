@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="round" data-ground="sky" data-buttons="pill" data-motion data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy: Ezzeq Android equalizer</title>
+<meta name="description" content="Ezzeq processes audio locally on your Android device and stores presets without accounts or analytics.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0b1320">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ezzeq.css">
+<script>try{var t=localStorage.getItem('ezzeq-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#e3eaf2':'#0b1320');}}catch(e){}</script>
+</head>
+<body class="ez-subpage">
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="index.html">
+      <svg class="ez-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.5 12.4c1.6 0 2-4 3.4-4s1.7 7.2 3.3 7.2 1.8-5.8 3.2-5.8c.8 0 1.2 2.6 2.1 2.6" fill="none" stroke="var(--accent)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span translate="no">Ezzeq</span>
+    </a>
+    <div class="nav__actions">
+      <a class="btn btn--secondary" href="index.html">Back to home</a>
+    </div>
+  </div>
+</header>
+<main id="top" class="ez-doc">
+  <div class="wrap measure">
+    <article class="ez-doc-card">
+      <h1>Privacy</h1>
+      <p>Ezzeq runs equalization on your Android device with no account, login, or tracking SDK. Audio never leaves the phone.</p>
+      <h2>Local data</h2>
+      <p>Your custom Parametric EQ bands, 127-band curves, stage tuning, favorites, and device bindings are stored locally on your phone using Android DataStore Preferences.</p>
+      <h2>AutoEq database</h2>
+      <p>Ezzeq ships 6,029 ParametricEQ files and 3,938 enriched GraphicEQ profiles offline inside the APK. Fetching additional entries from the AutoEq catalog contacts the upstream repository only when you search online.</p>
+      <h2>This website</h2>
+      <p>Interactive demos on this page run entirely inside your browser. No cookies, analytics scripts, or telemetry are sent anywhere.</p>
+    </article>
+  </div>
+</main>
+<script type="module">
+  import { mountLightField } from './assets/ezzeq-lightfield.js';
+  import { mountFluidCursor } from './assets/ezzeq-fluid-cursor.js';
+  const getTheme = () => document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  const lf = mountLightField({ getTheme });
+  mountFluidCursor({
+    getTheme,
+    onPointerUpdate: (nx, ny, vx, vy) => lf?.setPointer(nx, ny, vx, vy),
+    onRipple: (nx, ny) => lf?.emitRipple(nx, ny)
+  });
+</script>
+</body>
+</html>
