@@ -1,11 +1,4 @@
-/* A continuous set of scenes with non-trapping proximity snap on spacious desktops. */
-@media(prefers-reduced-motion:no-preference){
-	html:not(.motion-off){scroll-behavior:smooth}
-}
-@media(prefers-reduced-motion:no-preference) and (min-width:900px) and (min-height:700px){
-	html:not(.motion-off):not(.auto-deck){scroll-snap-type:y proximity}
-	main>section,#contact{scroll-snap-align:start}
-}
+/* Native scrolling (no scroll-snap or smooth-scroll lag). */
 #pages:not([hidden]){
  position:fixed;z-index:40;right:18px;bottom:16px;display:flex;gap:9px;align-items:center;
  padding:5px;border:1px solid #ffffff54;border-radius:32px;color:var(--ink);
