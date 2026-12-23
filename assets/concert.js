@@ -12,37 +12,8 @@ const layout={
  male_vocal:[-.135,3,'Male vocals'], female_vocal:[.135,3,'Female vocals'],
  brass:[-.30,4,'Brass'], strings:[.30,4,'Strings']
 };
-function pagination(){
- const sections=[...document.querySelectorAll('main > section, #contact')];
- const names=['Home','Stage','Equalizer','Inside Ezzeq','AutoEq','Signal','Install','Download'];
- const bar=$('pages');
- let current=0;
- function track(){
-   // Keep Stage navigation available when only its upper half is visible.
-   const center=innerHeight*(sections[1].getBoundingClientRect().top>0 ? .64 : .46);
-   const index=sections.findLastIndex(s=>s.getBoundingClientRect().top<=center);
-   current=scrollY+innerHeight>=document.documentElement.scrollHeight-2?sections.length-1:Math.max(0,index);
-   bar.hidden=current===0;
-   // On short screens the open mixer can push the desk below the fold.
-   // Keep the pager off the faders until the bottom of the stage comes into view.
-   const dock=current===1 && innerWidth<=1000;
-   bar.style.position=dock?'absolute':'';
-   bar.style.top=dock?(sections[1].offsetTop+sections[1].offsetHeight-62)+'px':'';
-   bar.style.bottom=dock?'auto':'';
-   const title=names[current]+'  /  '+(current+1);
-   if($('place').textContent!==title)$('place').textContent=title;
-   $('next-page').disabled=current===sections.length-1;
- }
- $('back-page').onclick=()=>sections[current-1]?.scrollIntoView();
- $('next-page').onclick=()=>sections[current+1]?.scrollIntoView();
- window.addEventListener('scroll',track,{passive:true});
- window.addEventListener('resize',track);
- new ResizeObserver(track).observe(sections[1]);
- track();
-}
-
 export function concert(state,instruments,changed,getBeat){
- pagination();
+
  const waveform=signal();
  const room=$('venue'),panel=$('mixer'),tether=$('tether'),slider=$('ez-inst-gain'),canvas=$('theatre');
  const light=theatre(canvas);
@@ -260,9 +231,7 @@ export function concert(state,instruments,changed,getBeat){
    playing(value){playing=value;room.classList.toggle('audible',value);request()},
    pause(value){
      document.documentElement.classList.toggle('motion-off',value);
-   waveform(value);paused=value;room.classList.toggle('still',value);
-     $('pause-show').textContent=paused?'▷':'Ⅱ';
-     $('pause-show').setAttribute('aria-label',paused?'Resume animation':'Pause animation');
+     waveform(value);paused=value;room.classList.toggle('still',value);
      request();
    }
  };

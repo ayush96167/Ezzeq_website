@@ -333,7 +333,7 @@ export function mountStage(state, instruments) {
 
   renderTrackUI();
 
-  const canvas = byId('sculpture'), motion = byId('motion');
+  const canvas = byId('sculpture');
   let draw;
   try { draw = sculpture(canvas); } catch (err) { console.warn(err); }
   if (!draw) {
@@ -362,15 +362,12 @@ export function mountStage(state, instruments) {
   function request() { if (!frame) frame = requestAnimationFrame(render); }
   function setPaused(value) {
     paused = value;
-    motion.textContent = paused ? '▷' : 'Ⅱ';
-    motion.setAttribute('aria-label', paused ? 'Resume animation' : 'Pause animation');
     trail(paused);
     show.pause(paused);
     request();
   }
   setPaused(paused);
   reduced.onchange = e => setPaused(e.matches);
-  motion.onclick = byId('pause-show').onclick = () => setPaused(!paused);
   window.addEventListener('pointermove', e => {
     x = e.clientX / innerWidth - 0.5; y = e.clientY / innerHeight - 0.5;
     if (drag !== null) { angle += (e.clientX - drag) * 0.009; drag = e.clientX; request(); }
