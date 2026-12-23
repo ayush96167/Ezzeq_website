@@ -18,7 +18,7 @@ import {
 } from './ezzeq-dsp.js';
 import { mountStage } from './stage.js';
 
-const APK_SHA256 = 'B41C029D0381A4FFA5167DA779EC961A4D49286E04BFB4D6E766FACE0D2948D7';
+const APK_SHA256 = '642E9FC6CAA2D2493DACB3D861DF26DB10A91FDEC65EE4EFE5FFAC9F3B83A88F';
 
 function announce(msg) {
   const live = document.getElementById('ez-live');

@@ -1,8 +1,8 @@
 {
-  "versionCode": 1,
-  "versionName": "1.0",
-  "apkUrl": "https://ayush96167.github.io/Ezzeq_website/downloads/ezzeq-v1.0.apk",
-  "sha256": "B41C029D0381A4FFA5167DA779EC961A4D49286E04BFB4D6E766FACE0D2948D7",
-  "releaseNotes": "Initial release with 127-band True EQ, AutoEq catalog, and Concert Stage.",
+  "versionCode": 2,
+  "versionName": "1.1",
+  "apkUrl": "https://ayush96167.github.io/Ezzeq_website/downloads/ezzeq-v1.1.apk",
+  "sha256": "642E9FC6CAA2D2493DACB3D861DF26DB10A91FDEC65EE4EFE5FFAC9F3B83A88F",
+  "releaseNotes": "Single active 127-band EQ chain, improved playback stability, cleaner Concert Stage layout, and in-app updates.",
   "mandatory": false
 }
